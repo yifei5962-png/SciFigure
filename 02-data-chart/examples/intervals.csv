@@ -1,0 +1,4 @@
+id,label,low,value,high,unit,interval
+A,通道 A,5,7,8,ms,95% CI
+B,通道 B,10,12,16,ms,95% CI
+C,通道 C,6,9,11,ms,95% CI
