@@ -1,0 +1,149 @@
+{
+  "mode": "build",
+  "template": "template.pptx",
+  "original": "original.pptx",
+  "brief": {
+    "count": 4,
+    "seconds": 90,
+    "audience": "仪器组同学",
+    "goal": "说明误差口径与适用范围",
+    "goals_covered": [
+      "中位误差",
+      "范围"
+    ],
+    "units_per_second": 4
+  },
+  "slides": [
+    {
+      "title": "两路读数相差多久？",
+      "role": "question",
+      "seconds": 15,
+      "notes": "两路传感器采样时间不同，直接比较会混入时间差。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "question",
+          "quote": "两路读数相差多久？。室内传感器的时间对齐与误差评估。两路传感器采样时间不同，直接比较会混入时间差。"
+        }
+      ],
+      "layout": 0,
+      "slots": {
+        "0": "两路读数相差多久？",
+        "1": "室内传感器的时间对齐与误差评估"
+      },
+      "question": "差异从何而来？",
+      "takeaway": "两路读数相差多久？",
+      "requires": [],
+      "introduces": [
+        "时间偏移"
+      ],
+      "transition": "接下来说明如何配对。",
+      "next": "method"
+    },
+    {
+      "title": "先将两路读数对齐到同一时标",
+      "role": "method",
+      "seconds": 25,
+      "notes": "我们按时间戳匹配两路读数，再在留出集上计算误差。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "method",
+          "quote": "先将两路读数对齐到同一时标。两路传感器在不同时间采样\n按时间戳匹配两路读数\n在留出集上计算每对读数的时间差。我们按时间戳匹配两路读数，再在留出集上计算误差。"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "先将两路读数对齐到同一时标",
+        "1": "两路传感器在不同时间采样\n按时间戳匹配两路读数\n在留出集上计算每对读数的时间差"
+      },
+      "question": "怎样配对？",
+      "takeaway": "先将两路读数对齐到同一时标",
+      "requires": [
+        "时间偏移"
+      ],
+      "introduces": [
+        "匹配"
+      ],
+      "transition": "配对后的误差有多大？",
+      "next": "result"
+    },
+    {
+      "title": "对齐后中位误差为 2 ms",
+      "role": "result",
+      "seconds": 30,
+      "notes": "表中记录的是留出集的中位误差，无法推断每对读数都达到这个精度。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "result",
+          "quote": "对齐后中位误差为 2 ms。留出集包含 30 对读数。表中记录的是留出集的中位误差，无法推断每对读数都达到这个精度。"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "对齐后中位误差为 2 ms"
+      },
+      "table": {
+        "idx": 1,
+        "pt": 24,
+        "rows": [
+          [
+            "留出集",
+            "中位误差"
+          ],
+          [
+            "30 对读数",
+            "2 ms"
+          ]
+        ]
+      },
+      "question": "怎样量化？",
+      "takeaway": "对齐后中位误差为 2 ms",
+      "requires": [
+        "匹配"
+      ],
+      "introduces": [
+        "中位误差"
+      ],
+      "transition": "这个结果能推广到哪里？",
+      "next": "limit"
+    },
+    {
+      "title": "当前结果仅适用于室内样本",
+      "role": "limit",
+      "seconds": 20,
+      "notes": "室外的数据尚未验证，因此结论只覆盖这组室内样本。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "limit",
+          "quote": "当前结果仅适用于室内样本。本次验证只包含室内观测\n室外数据尚未验证。室外的数据尚未验证，因此结论只覆盖这组室内样本。"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "当前结果仅适用于室内样本",
+        "1": "本次验证只包含室内观测\n室外数据尚未验证"
+      },
+      "question": "能否外推？",
+      "takeaway": "当前结果仅适用于室内样本",
+      "requires": [
+        "中位误差"
+      ],
+      "introduces": [
+        "范围"
+      ],
+      "transition": "",
+      "next": "question"
+    }
+  ]
+}

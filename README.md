@@ -1,5 +1,7 @@
 # SciFigure · 科研绘图与学术汇报
 
+**[新版九题与复核工具](./v3/)**　原版保留在下方各目录。
+
 [郑州大学站第二期](https://play.bohrium.com/station/zzu/p2) 的九个独立 Skill。进入对应目录阅读 README.md，按 SKILL.md 运行。各包可独立使用。
 
 | 题目 | 目录 | 专项检查 |

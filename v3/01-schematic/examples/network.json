@@ -1,0 +1,171 @@
+{
+  "title": "多传感器时序校正与残差核验",
+  "subtitle": "方法示例    /    原始观测同时用于信号校正、残差计算和噪声估计",
+  "size_pt": [
+    810,
+    414
+  ],
+  "palette": {
+    "观测": "#007E80",
+    "校正": "#345AB0",
+    "核验": "#B65423"
+  },
+  "nodes": [
+    {
+      "id": "input",
+      "label": "原始观测序列",
+      "class": "观测",
+      "xy": [
+        96,
+        210
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L1"
+    },
+    {
+      "id": "ref",
+      "label": "参考时钟",
+      "class": "观测",
+      "xy": [
+        300,
+        107
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L2"
+    },
+    {
+      "id": "align",
+      "label": "时间戳与采样相位联合校正",
+      "class": "校正",
+      "xy": [
+        300,
+        210
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L3"
+    },
+    {
+      "id": "noise",
+      "label": "噪声估计",
+      "class": "校正",
+      "xy": [
+        96,
+        314
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L4"
+    },
+    {
+      "id": "clean",
+      "label": "滤波输出",
+      "class": "校正",
+      "xy": [
+        505,
+        210
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L5"
+    },
+    {
+      "id": "err",
+      "label": "残差估计",
+      "class": "核验",
+      "xy": [
+        710,
+        210
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L6"
+    },
+    {
+      "id": "score",
+      "label": "误差报告",
+      "class": "核验",
+      "xy": [
+        710,
+        314
+      ],
+      "wh": [
+        136,
+        52
+      ],
+      "source": "brief.txt#L7"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "ref",
+      "to": "align",
+      "kind": "flow",
+      "source": "brief.txt#L8"
+    },
+    {
+      "id": "e1",
+      "from": "input",
+      "to": "align",
+      "kind": "flow",
+      "source": "brief.txt#L9"
+    },
+    {
+      "id": "e2",
+      "from": "align",
+      "to": "clean",
+      "kind": "flow",
+      "source": "brief.txt#L10"
+    },
+    {
+      "id": "e3",
+      "from": "clean",
+      "to": "err",
+      "kind": "flow",
+      "source": "brief.txt#L11"
+    },
+    {
+      "id": "e4",
+      "from": "input",
+      "to": "err",
+      "kind": "flow",
+      "source": "brief.txt#L12"
+    },
+    {
+      "id": "e5",
+      "from": "input",
+      "to": "noise",
+      "kind": "flow",
+      "source": "brief.txt#L13"
+    },
+    {
+      "id": "e6",
+      "from": "noise",
+      "to": "score",
+      "kind": "flow",
+      "source": "brief.txt#L14"
+    },
+    {
+      "id": "e7",
+      "from": "err",
+      "to": "score",
+      "kind": "flow",
+      "source": "brief.txt#L15"
+    }
+  ]
+}

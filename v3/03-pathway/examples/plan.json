@@ -1,0 +1,132 @@
+{
+  "figure": {
+    "size_pt": [
+      760,
+      310
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          120,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "受体 R",
+        "class": "受体",
+        "source": "source.txt#L1",
+        "canonical": "受体 R",
+        "organism": "synthetic",
+        "entity_type": "protein",
+        "state": "unspecified",
+        "compartment": "membrane",
+        "shape": "ellipse"
+      },
+      {
+        "id": "b",
+        "xy": [
+          380,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "调节因子 S",
+        "class": "调节因子",
+        "source": "source.txt#L2",
+        "canonical": "调节因子 S",
+        "organism": "synthetic",
+        "entity_type": "protein",
+        "state": "unspecified",
+        "compartment": "cytosol",
+        "shape": "ellipse"
+      },
+      {
+        "id": "c",
+        "xy": [
+          640,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "效应因子 T",
+        "class": "效应因子",
+        "source": "source.txt#L3",
+        "canonical": "效应因子 T",
+        "organism": "synthetic",
+        "entity_type": "protein",
+        "state": "unspecified",
+        "compartment": "cytosol",
+        "shape": "ellipse"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "激活",
+        "kind": "activate",
+        "label": "激活",
+        "source": "source.txt#L4",
+        "relation": "activation",
+        "strength": "direct"
+      },
+      {
+        "id": "bc",
+        "from": "b",
+        "to": "c",
+        "cue": "抑制",
+        "kind": "inhibit",
+        "label": "抑制",
+        "source": "source.txt#L5",
+        "relation": "inhibition",
+        "strength": "direct"
+      }
+    ],
+    "title": "信号关系的区室定位",
+    "subtitle": "虚构示例    /    箭头表示激活，红色平头线表示抑制",
+    "palette": {
+      "受体": "#097D79",
+      "调节因子": "#37539F",
+      "效应因子": "#AF5323"
+    },
+    "groups": [
+      {
+        "id": "membrane",
+        "rect": [
+          22,
+          86,
+          196,
+          150
+        ],
+        "label": "膜区",
+        "members": [
+          "a"
+        ],
+        "source": "source.txt#L6"
+      },
+      {
+        "id": "cytosol",
+        "rect": [
+          270,
+          86,
+          468,
+          150
+        ],
+        "label": "胞质",
+        "members": [
+          "b",
+          "c"
+        ],
+        "source": "source.txt#L7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "figure": {
+    "size_pt": [
+      760,
+      310
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          120,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "采样时刻偏移",
+        "class": "问题",
+        "source": "source.txt#L1",
+        "role": "problem"
+      },
+      {
+        "id": "b",
+        "xy": [
+          380,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "统一时标",
+        "class": "方法",
+        "source": "source.txt#L2",
+        "role": "method"
+      },
+      {
+        "id": "c",
+        "xy": [
+          640,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "中位误差 2 ms",
+        "class": "结果",
+        "source": "source.txt#L3",
+        "role": "finding"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "通过如下方法处理",
+        "kind": "flow",
+        "label": "校正",
+        "source": "source.txt#L4"
+      },
+      {
+        "id": "bc",
+        "from": "b",
+        "to": "c",
+        "cue": "之后测得",
+        "kind": "flow",
+        "label": "评估",
+        "source": "source.txt#L5"
+      }
+    ],
+    "title": "对齐后的残差有多大？",
+    "subtitle": "合成样本    /    从观测偏移到留出集误差",
+    "palette": {
+      "问题": "#44568C",
+      "方法": "#006F75",
+      "结果": "#A34B27"
+    }
+  },
+  "spine": [
+    "a",
+    "b",
+    "c"
+  ],
+  "caption": "统一时标后，本次留出集中位误差 2 ms。",
+  "retain": [
+    "本次留出集",
+    "中位误差",
+    "2 ms"
+  ],
+  "ratio_range": [
+    2.4,
+    2.5
+  ],
+  "caption_limit": 45
+}
