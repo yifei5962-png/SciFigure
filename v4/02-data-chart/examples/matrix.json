@@ -1,0 +1,13 @@
+{
+  "table": "matrix.csv",
+  "title": "Response by sample and period",
+  "limits": [
+    0,
+    8
+  ],
+  "unit": "mV",
+  "missing": [
+    "NA",
+    ""
+  ]
+}

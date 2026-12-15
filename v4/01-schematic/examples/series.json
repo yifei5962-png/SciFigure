@@ -1,0 +1,26 @@
+{
+  "title": "示例数据   /   两路传感器的阶跃响应",
+  "table": "points.csv",
+  "mode": "line",
+  "marker_pt": 3.4,
+  "x": {
+    "label": "时间",
+    "unit": "ms",
+    "limits": [
+      -2,
+      52
+    ]
+  },
+  "y": {
+    "label": "输出电压",
+    "unit": "mV",
+    "limits": [
+      0,
+      100
+    ]
+  },
+  "palette": {
+    "通道 A": "#007972",
+    "通道 B": "#AD4D25"
+  }
+}

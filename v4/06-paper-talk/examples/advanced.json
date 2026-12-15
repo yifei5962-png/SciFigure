@@ -1,0 +1,114 @@
+{
+  "mode": "build",
+  "template": "template.pptx",
+  "original": "original.pptx",
+  "brief": {
+    "count": 4,
+    "seconds": 90,
+    "audience": "仪器组同学",
+    "goal": "说明误差口径与适用范围",
+    "required_roles": [
+      "question",
+      "method",
+      "result",
+      "limit"
+    ]
+  },
+  "slides": [
+    {
+      "title": "两路读数相差多久？",
+      "role": "question",
+      "seconds": 15,
+      "notes": "两路传感器采样时间不同，直接比较会混入时间差。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "question",
+          "quote": "两路读数相差多久？。室内传感器的时间对齐与误差评估。两路传感器采样时间不同，直接比较会混入时间差。"
+        }
+      ],
+      "layout": 0,
+      "slots": {
+        "0": "两路读数相差多久？",
+        "1": "室内传感器的时间对齐与误差评估"
+      },
+      "scope": "室内样本",
+      "caveat": "缺少室外数据"
+    },
+    {
+      "title": "先将两路读数对齐到同一时标",
+      "role": "method",
+      "seconds": 25,
+      "notes": "我们按时间戳匹配两路读数，再在留出集上计算误差。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "method",
+          "quote": "先将两路读数对齐到同一时标。两路传感器在不同时间采样\n按时间戳匹配两路读数\n在留出集上计算每对读数的时间差。我们按时间戳匹配两路读数，再在留出集上计算误差。"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "先将两路读数对齐到同一时标",
+        "1": "两路传感器在不同时间采样\n按时间戳匹配两路读数\n在留出集上计算每对读数的时间差"
+      },
+      "scope": "室内样本",
+      "caveat": "缺少室外数据"
+    },
+    {
+      "title": "后期两个通道的时间差均缩小",
+      "role": "result",
+      "seconds": 30,
+      "notes": "比较两个阶段内的同一通道，两个通道的时间差都减少了。仅限该样本。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "measurements.csv",
+          "page": 1,
+          "quote": "Early,4,6\nLate,2,3",
+          "section": "Measurements"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "后期两个通道的时间差均缩小"
+      },
+      "scope": "室内样本",
+      "caveat": "缺少室外数据",
+      "chart": {
+        "idx": 1,
+        "kind": "column",
+        "unit": "ms",
+        "file": "measurements.csv",
+        "sha256": "2cdfb0efd671bbcec75586dd7f00cd8dbc9f22b4d9698c89ca77b34ef9143f75",
+        "locator": "Synthetic comparison by period"
+      }
+    },
+    {
+      "title": "当前结果仅适用于室内样本",
+      "role": "limit",
+      "seconds": 20,
+      "notes": "室外的数据尚未验证，因此结论只覆盖这组室内样本。",
+      "update_notes": true,
+      "evidence": [
+        {
+          "file": "brief.txt",
+          "page": 1,
+          "section": "limit",
+          "quote": "当前结果仅适用于室内样本。本次验证只包含室内观测\n室外数据尚未验证。室外的数据尚未验证，因此结论只覆盖这组室内样本。"
+        }
+      ],
+      "layout": 1,
+      "slots": {
+        "0": "当前结果仅适用于室内样本",
+        "1": "本次验证只包含室内观测\n室外数据尚未验证"
+      },
+      "scope": "室内样本",
+      "caveat": "缺少室外数据"
+    }
+  ]
+}

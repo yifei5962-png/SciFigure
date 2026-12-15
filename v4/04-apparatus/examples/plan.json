@@ -1,0 +1,113 @@
+{
+  "figure": {
+    "size_pt": [
+      760,
+      310
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          120,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "L1 光源",
+        "class": "输入",
+        "source": "source.txt#L1",
+        "in": {
+          "i": null
+        },
+        "out": {
+          "o": "optical"
+        }
+      },
+      {
+        "id": "b",
+        "xy": [
+          380,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "D1 光电探头",
+        "class": "转换",
+        "source": "source.txt#L2",
+        "in": {
+          "i": "optical"
+        },
+        "out": {
+          "o": "voltage"
+        }
+      },
+      {
+        "id": "c",
+        "xy": [
+          640,
+          165
+        ],
+        "wh": [
+          154,
+          58
+        ],
+        "label": "R1 采集卡",
+        "class": "记录",
+        "source": "source.txt#L3",
+        "in": {
+          "i": "voltage"
+        },
+        "out": {
+          "o": null
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "以光束照射",
+        "kind": "flow",
+        "label": "光束",
+        "source": "source.txt#L4",
+        "ports": [
+          "o",
+          "i"
+        ],
+        "medium": "optical"
+      },
+      {
+        "id": "bc",
+        "from": "b",
+        "to": "c",
+        "cue": "输出电压至",
+        "kind": "flow",
+        "label": "电压",
+        "source": "source.txt#L5",
+        "ports": [
+          "o",
+          "i"
+        ],
+        "medium": "voltage"
+      }
+    ],
+    "title": "光强采集链路",
+    "subtitle": "演示系统    /    光信号经转换后以电压读数存档",
+    "palette": {
+      "输入": "#086966",
+      "转换": "#3067A4",
+      "记录": "#B14B1C"
+    }
+  },
+  "starts": [
+    "a"
+  ],
+  "ends": [
+    "c"
+  ]
+}

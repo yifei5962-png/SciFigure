@@ -1,0 +1,216 @@
+{
+  "figure": {
+    "size_pt": [
+      940,
+      392
+    ],
+    "font_pt": 13,
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          108,
+          212
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "01  分光器",
+        "class": "输入",
+        "source": "records.txt#L1",
+        "in": {},
+        "out": {
+          "0": "optical",
+          "1": "optical"
+        }
+      },
+      {
+        "id": "b",
+        "xy": [
+          351,
+          140
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "02A  探头 A",
+        "class": "探测",
+        "source": "records.txt#L2",
+        "in": {
+          "0": "optical"
+        },
+        "out": {
+          "0": "voltage"
+        }
+      },
+      {
+        "id": "c",
+        "xy": [
+          351,
+          278
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "02B  探头 B",
+        "class": "探测",
+        "source": "records.txt#L3",
+        "in": {
+          "0": "optical"
+        },
+        "out": {
+          "0": "voltage"
+        }
+      },
+      {
+        "id": "d",
+        "xy": [
+          602,
+          212
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "03  采集卡",
+        "class": "采集",
+        "source": "records.txt#L4",
+        "in": {
+          "0": "voltage",
+          "1": "voltage"
+        },
+        "out": {
+          "0": "data"
+        }
+      },
+      {
+        "id": "e",
+        "xy": [
+          837,
+          212
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "04  记录端",
+        "class": "存档",
+        "source": "records.txt#L5",
+        "in": {
+          "0": "data"
+        },
+        "out": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "光路 A",
+        "label": "光路 A",
+        "source": "records.txt#L6",
+        "kind": "flow",
+        "ports": [
+          "0",
+          "0"
+        ],
+        "medium": "optical",
+        "label_xy": [
+          221,
+          146
+        ]
+      },
+      {
+        "id": "ac",
+        "from": "a",
+        "to": "c",
+        "cue": "光路 B",
+        "label": "光路 B",
+        "source": "records.txt#L7",
+        "kind": "flow",
+        "ports": [
+          "1",
+          "0"
+        ],
+        "medium": "optical",
+        "label_xy": [
+          221,
+          274
+        ]
+      },
+      {
+        "id": "bd",
+        "from": "b",
+        "to": "d",
+        "cue": "电压 A",
+        "label": "电压 A",
+        "source": "records.txt#L8",
+        "kind": "flow",
+        "ports": [
+          "0",
+          "0"
+        ],
+        "medium": "voltage",
+        "label_xy": [
+          480,
+          144
+        ]
+      },
+      {
+        "id": "cd",
+        "from": "c",
+        "to": "d",
+        "cue": "电压 B",
+        "label": "电压 B",
+        "source": "records.txt#L9",
+        "kind": "flow",
+        "ports": [
+          "0",
+          "1"
+        ],
+        "medium": "voltage",
+        "label_xy": [
+          480,
+          277
+        ]
+      },
+      {
+        "id": "de",
+        "from": "d",
+        "to": "e",
+        "cue": "数据",
+        "label": "数据",
+        "source": "records.txt#L10",
+        "kind": "flow",
+        "ports": [
+          "0",
+          "0"
+        ],
+        "medium": "data",
+        "label_xy": [
+          721,
+          195
+        ]
+      }
+    ],
+    "groups": [],
+    "title": "双通道光信号独立采集后合并记录",
+    "subtitle": "合成拓扑    /    棕色实线表示光路，蓝色虚线表示电压，青色点线表示数据。示意图不按比例。",
+    "palette": {
+      "输入": "#825520",
+      "探测": "#34589F",
+      "采集": "#156E64",
+      "存档": "#6C397A"
+    }
+  },
+  "starts": [
+    "a"
+  ],
+  "ends": [
+    "e"
+  ]
+}

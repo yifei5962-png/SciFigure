@@ -1,0 +1,11 @@
+{
+  "title": "重复观测的平均延迟",
+  "axis": "延迟",
+  "unit": "ms",
+  "interval": "95% CI",
+  "table": "intervals.csv",
+  "limits": [
+    0,
+    20
+  ]
+}

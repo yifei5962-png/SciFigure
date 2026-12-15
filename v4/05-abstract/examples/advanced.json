@@ -1,0 +1,126 @@
+{
+  "figure": {
+    "size_pt": [
+      940,
+      290
+    ],
+    "font_pt": 13,
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          115,
+          151
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "两路采样不同步",
+        "class": "问题",
+        "source": "records.txt#L1",
+        "role": "problem"
+      },
+      {
+        "id": "b",
+        "xy": [
+          351,
+          151
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "按时间戳配对",
+        "class": "方法",
+        "source": "records.txt#L2",
+        "role": "method"
+      },
+      {
+        "id": "c",
+        "xy": [
+          587,
+          151
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "中位误差 2 ms",
+        "class": "结果",
+        "source": "records.txt#L3",
+        "role": "finding"
+      },
+      {
+        "id": "d",
+        "xy": [
+          823,
+          151
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "仅适用室内样本",
+        "class": "结论",
+        "source": "records.txt#L4",
+        "role": "conclusion"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "处理",
+        "label": "处理",
+        "source": "records.txt#L5",
+        "kind": "flow"
+      },
+      {
+        "id": "bc",
+        "from": "b",
+        "to": "c",
+        "cue": "测得",
+        "label": "测得",
+        "source": "records.txt#L6",
+        "kind": "flow"
+      },
+      {
+        "id": "cd",
+        "from": "c",
+        "to": "d",
+        "cue": "范围",
+        "label": "范围",
+        "source": "records.txt#L7",
+        "kind": "flow"
+      }
+    ],
+    "groups": [],
+    "title": "对齐后的时间误差有多大？",
+    "subtitle": "合成样本    /    箭头表示阅读顺序。结论仅覆盖本次室内留出集。",
+    "palette": {
+      "问题": "#34589F",
+      "方法": "#076959",
+      "结果": "#A04B21",
+      "结论": "#713F87"
+    }
+  },
+  "spine": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "retain": [
+    "中位误差",
+    "2 ms",
+    "室内样本"
+  ],
+  "caption": "配对后中位误差 2 ms，仅适用室内样本。",
+  "ratio_range": [
+    3,
+    3.4
+  ],
+  "caption_limit": 45
+}

@@ -1,0 +1,13 @@
+id,series,x,y,x_unit,y_unit
+A0,通道 A,0,8,ms,mV
+A1,通道 A,10,50,ms,mV
+A2,通道 A,20,78,ms,mV
+A3,通道 A,30,88,ms,mV
+A4,通道 A,40,90,ms,mV
+A5,通道 A,50,91,ms,mV
+B0,通道 B,0,6,ms,mV
+B1,通道 B,10,24,ms,mV
+B2,通道 B,20,48,ms,mV
+B3,通道 B,30,62,ms,mV
+B4,通道 B,40,70,ms,mV
+B5,通道 B,50,74,ms,mV

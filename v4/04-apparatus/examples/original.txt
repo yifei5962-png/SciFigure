@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160"><rect width="400" height="160" fill="white"/><rect id="mark" x="40" y="30" width="120" height="90" fill="#176F73"/><circle id="locked" cx="280" cy="75" r="46" fill="#38538C"/></svg>

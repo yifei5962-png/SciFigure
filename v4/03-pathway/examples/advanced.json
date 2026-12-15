@@ -1,0 +1,201 @@
+{
+  "figure": {
+    "size_pt": [
+      940,
+      392
+    ],
+    "font_pt": 13,
+    "nodes": [
+      {
+        "id": "a",
+        "xy": [
+          120,
+          221
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "受体 R",
+        "class": "输入",
+        "source": "records.txt#L1",
+        "canonical": "受体 R",
+        "compartment": "mem",
+        "state": "unspecified",
+        "entity_type": "protein",
+        "organism": "fictional"
+      },
+      {
+        "id": "b",
+        "xy": [
+          466,
+          145
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "因子 B",
+        "class": "调节",
+        "source": "records.txt#L2",
+        "canonical": "因子 B",
+        "compartment": "cyt",
+        "state": "unspecified",
+        "entity_type": "protein",
+        "organism": "fictional"
+      },
+      {
+        "id": "c",
+        "xy": [
+          466,
+          287
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "因子 C",
+        "class": "调节",
+        "source": "records.txt#L3",
+        "canonical": "因子 C",
+        "compartment": "cyt",
+        "state": "unspecified",
+        "entity_type": "protein",
+        "organism": "fictional"
+      },
+      {
+        "id": "d",
+        "xy": [
+          809,
+          221
+        ],
+        "wh": [
+          158,
+          58
+        ],
+        "label": "读出 D",
+        "class": "读出",
+        "source": "records.txt#L4",
+        "canonical": "读出 D",
+        "compartment": "nuc",
+        "state": "unspecified",
+        "entity_type": "protein",
+        "organism": "fictional"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "cue": "激活",
+        "label": "激活",
+        "source": "records.txt#L5",
+        "kind": "activate",
+        "relation": "activation",
+        "strength": "unspecified",
+        "label_xy": [
+          286,
+          160
+        ]
+      },
+      {
+        "id": "ac",
+        "from": "a",
+        "to": "c",
+        "cue": "可能激活？",
+        "label": "可能激活？",
+        "source": "records.txt#L6",
+        "kind": "uncertain",
+        "relation": "proposed",
+        "strength": "hypothesis",
+        "label_xy": [
+          287,
+          277
+        ]
+      },
+      {
+        "id": "bd",
+        "from": "b",
+        "to": "d",
+        "cue": "激活",
+        "label": "激活",
+        "source": "records.txt#L7",
+        "kind": "activate",
+        "relation": "activation",
+        "strength": "unspecified",
+        "label_xy": [
+          630,
+          162
+        ]
+      },
+      {
+        "id": "cd",
+        "from": "c",
+        "to": "d",
+        "cue": "抑制",
+        "label": "抑制",
+        "source": "records.txt#L8",
+        "kind": "inhibit",
+        "relation": "inhibition",
+        "strength": "unspecified",
+        "label_xy": [
+          635,
+          277
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "mem",
+        "label": "膜区",
+        "rect": [
+          16,
+          80,
+          209,
+          254
+        ],
+        "members": [
+          "a"
+        ],
+        "source": "records.txt#L9"
+      },
+      {
+        "id": "cyt",
+        "label": "胞质",
+        "rect": [
+          346,
+          80,
+          240,
+          254
+        ],
+        "members": [
+          "b",
+          "c"
+        ],
+        "source": "records.txt#L10"
+      },
+      {
+        "id": "nuc",
+        "label": "核区",
+        "rect": [
+          700,
+          80,
+          220,
+          254
+        ],
+        "members": [
+          "d"
+        ],
+        "source": "records.txt#L11"
+      }
+    ],
+    "title": "两条支路对同一读出的作用方向不同",
+    "subtitle": "虚构关系示例    /    绿色箭头为激活，红色平头线为抑制，虚线带问号为假说",
+    "palette": {
+      "输入": "#12695F",
+      "调节": "#34589F",
+      "读出": "#924427"
+    }
+  }
+}

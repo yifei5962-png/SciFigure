@@ -1,0 +1,10 @@
+{
+  "file": "wide.csv",
+  "x": "time",
+  "series": {
+    "A": "通道 A",
+    "B": "通道 B"
+  },
+  "x_unit": "ms",
+  "y_unit": "mV"
+}
